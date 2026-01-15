@@ -1,0 +1,96 @@
+:root {
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: light dark;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  color: rgba(255, 255, 255, 0.9);
+  background-color: #0b0d10;
+
+  --bg: #0b0d10;
+  --panel: #121722;
+  --panel-2: #0f1420;
+  --border: rgba(255, 255, 255, 0.12);
+  --text: rgba(255, 255, 255, 0.9);
+  --muted: rgba(255, 255, 255, 0.65);
+  --accent: #8aa6ff;
+  --accent-2: #32d6ff;
+  --success: #35f1a4;
+  --warn: #ffd166;
+  --danger: #ff4d6d;
+  --shadow: rgba(0, 0, 0, 0.35);
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  color: #0b1220;
+  background-color: #f6f7fb;
+
+  --bg: #f6f7fb;
+  --panel: #ffffff;
+  --panel-2: #f3f6ff;
+  --border: rgba(2, 6, 23, 0.12);
+  --text: #0b1220;
+  --muted: rgba(2, 6, 23, 0.65);
+  --accent: #3643ff;
+  --accent-2: #00a3ff;
+  --success: #128f5c;
+  --warn: #b06900;
+  --danger: #d3102b;
+  --shadow: rgba(2, 6, 23, 0.12);
+}
+
+a {
+  font-weight: 500;
+  color: #646cff;
+  text-decoration: inherit;
+}
+a:hover {
+  color: #535bf2;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background:
+    radial-gradient(1100px 650px at 22% -12%, color-mix(in oklab, var(--accent) 35%, transparent 65%), transparent 60%),
+    radial-gradient(900px 520px at 95% 2%, color-mix(in oklab, var(--accent-2) 22%, transparent 78%), transparent 55%),
+    radial-gradient(850px 520px at 70% 115%, color-mix(in oklab, var(--success) 16%, transparent 84%), transparent 55%),
+    var(--bg);
+  color: var(--text);
+}
+
+button {
+  border-radius: 8px;
+  border: 1px solid transparent;
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: inherit;
+  background-color: #1a1a1a;
+  cursor: pointer;
+  transition: border-color 0.25s;
+}
+button:hover {
+  border-color: #646cff;
+}
+button:focus,
+button:focus-visible {
+  outline: 4px auto -webkit-focus-ring-color;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    color-scheme: light;
+  }
+}
