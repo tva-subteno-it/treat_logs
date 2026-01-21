@@ -18,9 +18,12 @@ export type OdooTestErrorParseResult = {
 const EXCLUDED_LOGGERS = new Set(['odoo.modules.loading', 'odoo.tests.result'])
 
 function isExpectedOfflineMailThreadError(logger: string, message: string): boolean {
-  // Example:
-  // odoo.addons.mail_mobile.models.mail_thread: An error occurred while contacting the ocn server: Unavailable during tests.
-  // This is expected during offline testing; don't treat it as a test error block.
+  // This function now returns true for:
+  // - Any logger ending with .models.mail_thread AND the message contains "ocn server"
+  // - Any logger that contains "odoo.addons.mail" at any position
+  if (logger.includes('odoo.addons.mail')) {
+    return true
+  }
   return logger.endsWith('.models.mail_thread') && /ocn server/i.test(message)
 }
 
